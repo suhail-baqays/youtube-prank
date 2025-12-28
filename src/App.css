@@ -1,38 +1,141 @@
-.App {
-  text-align: center;
+
+body{
+background-color: black;
+}
+.app-container {
+  width: 100%;
+  height: 100dvh;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  font-family: 'Roboto', 'Arial', sans-serif; /* خط يشبه جوجل */
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* الخلفية الشفافة للمودال */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7); /* تغميق الخلفية أكثر للتركيز */
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
+  z-index: 100;
 }
 
-.App-link {
-  color: #61dafb;
+/* الصندوق (الآن في وضع Dark Mode) */
+.modal-box {
+  background-color: #202124; /* لون خلفية جوجل الداكن الرسمي */
+  padding: 2rem;
+  border-radius: 8px;
+  width: 85%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  direction: rtl;
+  cursor: default;
+  border: 1px solid #3c4043; /* حدود خفيفة جداً */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* العناوين باللون الفاتح */
+.modal-title {
+  margin-bottom: 20px;
+  color: #e8eaed; /* أبيض مائل للرمادي (مريح للعين) */
+  font-weight: 500;
+}
+
+.modal-subtitle {
+  margin-bottom: 30px;
+  color: #9aa0a6; /* رمادي فاتح للنصوص الثانوية */
+}
+
+/* حقول الإدخال في الوضع الليلي */
+.modal-input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  background-color: #202124; /* نفس لون الخلفية */
+  border: 1px solid #5f6368; /* حدود رمادية واضحة */
+  border-radius: 4px;
+  font-size: 16px;
+  color: #e8eaed; /* نص الكتابة فاتح */
+  box-sizing: border-box;
+  outline: none; /* إزالة الوهج الازرق الافتراضي */
+  transition: border-color 0.2s;
+}
+
+/* تأثير عند الضغط على الحقل */
+.modal-input:focus {
+  border-color: #8ab4f8; /* لون أزرق فاتح عند الكتابة */
+  border-width: 2px;
+  padding: 12px; /* تعديل البادينق عشان ما يتغير الحجم مع الحدود */
+}
+
+/* زر التالي */
+.modal-button {
+  width: 100%;
+  padding: 10px 24px;
+  background-color: #8ab4f8; /* أزرق جوجل للفاتح في الوضع الليلي */
+  color: #202124; /* نص الزر داكن للقراءة */
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.2s;
+}
+
+.modal-button:hover {
+  background-color: #7c9eeb;
+}
+
+/* --- رسالة الاختراق (التعديل المطلوب) --- */
+.hacked-message {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  
+  /* تم تعديل اللون ليكون أحمر داكن "خمري" */
+  background-color: #4a0f0f; /* أحمر غامق جداً */
+  border: 2px solid #850000; /* حدود حمراء واضحة */
+  
+  color: #ffcccc; /* نص فاتح مائل للحمرة */
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  z-index: 200;
+  width: 80%;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.2); /* توهج خفيف مرعب */
+}
+
+/* صندوق الباسورد المخترق */
+.password-box {
+  background-color: #2b0b0b; /* خلفية داكنة داخل الرسالة */
+  color: #ff4444; /* نص أحمر */
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 8px;
+  border: 1px dashed #ff4444;
+}
+
+.password-text {
+  font-family: monospace;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.disclaimer {
+  font-size: 1rem;
+  margin-top: 30px;
+  color: #aaa;
 }
